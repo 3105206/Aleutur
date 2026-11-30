@@ -7,7 +7,7 @@ const COMBOS = window.COMBOS || [];
 const WA = "59891700666";
 
 // DESCUENTO GENERAL (Black Friday): 0.15 = 15% off en toda la web. Poner 0 para sacarlo.
-const DESCUENTO = 0.15;
+const DESCUENTO = 0;
 const DESC_TXT = 'BLACK FRIDAY · 15% OFF EN TODA LA WEB';
 const SIN_DESCUENTO = ['chance_splendide', 'khamrah_waha'];   // perfumes que quedan a precio normal
 const tieneDesc = p => DESCUENTO && !SIN_DESCUENTO.includes(p.k);
