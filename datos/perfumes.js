@@ -2085,5 +2085,24 @@ window.PERFUMES = [
     "base": "Ébano · Maderas",
     "il": "Presentación",
     "insp": "Original · consultá presentaciones"
+  },
+  {
+    "k": "212_men_nyc",
+    "name": "212 Men NYC",
+    "brand": "Carolina Herrera",
+    "seccion": "disenador",
+    "genero": "hombre",
+    "fam": "Aromática verde",
+    "cat": "fresco",
+    "encargue": true,
+    "disponible": true,
+    "precio": 4290,
+    "img": "img/perfumes/212_men_nyc.webp",
+    "desc": "Un clásico moderno de Carolina Herrera inspirado en Nueva York. Cítricos y especias frescas sobre un fondo de sándalo y almizcle. Limpio, urbano y versátil, ideal para el día a día.",
+    "top": "Pomelo · Bergamota · Hojas verdes",
+    "heart": "Jengibre · Pimienta · Violeta",
+    "base": "Sándalo · Almizcle · Incienso",
+    "il": "Presentación",
+    "insp": "Original · consultá presentaciones"
   }
 ];
