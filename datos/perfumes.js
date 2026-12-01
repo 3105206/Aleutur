@@ -2104,5 +2104,24 @@ window.PERFUMES = [
     "base": "Sándalo · Almizcle · Incienso",
     "il": "Presentación",
     "insp": "Original · consultá presentaciones"
+  },
+  {
+    "k": "bleu_chanel_edp",
+    "name": "Bleu de Chanel EDP",
+    "brand": "Chanel",
+    "seccion": "disenador",
+    "genero": "hombre",
+    "fam": "Amaderada aromática",
+    "cat": "amaderado",
+    "encargue": true,
+    "disponible": true,
+    "precio": 6590,
+    "img": "img/perfumes/bleu_chanel_edp.webp",
+    "desc": "Uno de los perfumes masculinos más vendidos del mundo. Pomelo y cítricos frescos sobre un corazón de jengibre y jazmín, con fondo de sándalo, cedro e incienso. Elegante, versátil y para cualquier ocasión.",
+    "top": "Pomelo · Limón · Menta",
+    "heart": "Jengibre · Jazmín · Nuez moscada",
+    "base": "Sándalo · Cedro · Incienso",
+    "il": "Presentación",
+    "insp": "Original · consultá presentaciones"
   }
 ];
