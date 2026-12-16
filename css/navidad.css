@@ -1,0 +1,22 @@
+/* ===== Ambientación de Navidad — para sacarla, borrar las 2 líneas de navidad en index.html ===== */
+:root{--rojo:#b31c26;--rojo-l:#d8343e}
+.promo-bar{background:linear-gradient(90deg,#5e0e14,#a51a23 50%,#5e0e14)!important;color:#fff3dc!important;border-bottom:1px solid rgba(231,204,142,.55)!important}
+.promo-bar::before{content:"✦ ";color:var(--gold-l)} .promo-bar::after{content:" ✦";color:var(--gold-l)}
+/* guirnalda de luces bajo el menú */
+.guirnalda{position:relative;height:18px;overflow:hidden;pointer-events:none;
+  background:radial-gradient(circle at 50% 0,transparent 0 9px,rgba(198,160,91,.45) 9px 10px,transparent 10px) 0 -8px/40px 20px repeat-x}
+.guirnalda i{position:absolute;top:6px;width:7px;height:9px;border-radius:50% 50% 45% 45%;animation:titila 2.4s ease-in-out infinite}
+.guirnalda i:nth-child(3n){background:#e8434c;box-shadow:0 0 8px #e8434c}
+.guirnalda i:nth-child(3n+1){background:#f3d48a;box-shadow:0 0 8px #f3d48a;animation-delay:.8s}
+.guirnalda i:nth-child(3n+2){background:#6fc48a;box-shadow:0 0 8px #6fc48a;animation-delay:1.6s}
+@keyframes titila{0%,100%{opacity:1}50%{opacity:.25}}
+/* cartel Felices Fiestas en el inicio */
+.felices{display:flex;width:fit-content;align-items:center;gap:10px;margin:0 auto 18px;font-family:'Playfair Display',serif;font-style:italic;
+  font-size:22px;color:#f0d696;letter-spacing:.5px}
+.felices svg{width:22px;height:22px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 45% at 50% 0,rgba(165,26,35,.22),transparent 70%)}
+/* nieve */
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media(prefers-reduced-motion:reduce){#nieve{display:none}.guirnalda i{animation:none}}
+@media(max-width:760px){.felices{font-size:18px}}
