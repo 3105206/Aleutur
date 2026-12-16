@@ -80,9 +80,9 @@ window.COMBOS = [
     "destacado": false
   },
   {
-    "nombre": "Elegí 3",
+    "nombre": "Amigo Invisible 🎁",
     "items": [],
-    "labels": [],
+    "labels": ["Elegí 3 decants · listo para regalar"],
     "precio": "820",
     "ahorro": "Vos armás el combo",
     "destacado": true

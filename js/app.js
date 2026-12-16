@@ -6,10 +6,10 @@ const DECANTS = window.DECANTS || [];
 const COMBOS = window.COMBOS || [];
 const WA = "59891700666";
 
-// DESCUENTO GENERAL (Black Friday): 0.15 = 15% off en toda la web. Poner 0 para sacarlo.
-const DESCUENTO = 0;
-const DESC_TXT = 'BLACK FRIDAY · 15% OFF EN TODA LA WEB';
-const SIN_DESCUENTO = ['chance_splendide', 'khamrah_waha'];   // perfumes que quedan a precio normal
+// DESCUENTO GENERAL: 0.05 = 5% off en los perfumes (decants y combos quedan a su precio). Poner 0 para sacarlo.
+const DESCUENTO = 0.05;
+const DESC_TXT = 'FIESTAS · 5% OFF EN PERFUMES';
+const SIN_DESCUENTO = [];   // perfumes que quedan a precio normal
 const tieneDesc = p => DESCUENTO && !SIN_DESCUENTO.includes(p.k);
 const dsc = v => DESCUENTO ? Math.round(Number(v) * (1 - DESCUENTO) / 10) * 10 : Number(v);
 const conDesc = v => DESCUENTO
@@ -161,7 +161,7 @@ function renderDecants(){
         <div class="dec-brand">${esc(marca)}</div>
         <div class="dec-name">${esc(nombre)}</div>
         <div class="dec-dupe">${esc(x.dupe)}</div>
-        <div class="dec-price">${conDesc(x.precio)}</div>
+        <div class="dec-price">$ ${esc(x.precio)}</div>
         <button class="dec-cta" onclick="addDecant('${esc(x.k)}', this)">Agregar al carrito</button>
       </div>
     </div>`;
@@ -180,7 +180,7 @@ function renderDecants(){
       <div class="sub">3 decants de 5 ml</div>
       <div class="combo-imgs">${imgs}</div>
       ${lista}
-      <div class="precio">${conDesc(cb.precio)}</div>
+      <div class="precio">$ ${esc(cb.precio)}</div>
       <div class="ahorro">${esc(cb.ahorro)}</div>
       <button class="dec-cta" onclick="addCombo(${COMBOS.indexOf(cb)}, this)">Agregar combo</button>
     </div>`;
@@ -225,12 +225,12 @@ function addPerfume(k, btn){
 function addDecant(k, btn){
   const x = DECANTS.find(d => d.k === k); if(!x) return;
   const info = infoOf(k);
-  addItem({id:'d:'+k, tipo:'Decant 5 ml', nombre:x.name || info.name, detalle:x.brand || info.brand, precio:Number(x.precio) ? dsc(x.precio) : null}, btn);
+  addItem({id:'d:'+k, tipo:'Decant 5 ml', nombre:x.name || info.name, detalle:x.brand || info.brand, precio:Number(x.precio) || null}, btn);
 }
 function addCombo(i, btn){
   const cb = COMBOS[i]; if(!cb) return;
   const det = cb.labels.length ? cb.labels.join(', ') : 'Elijo los 3 decants por WhatsApp';
-  addItem({id:'c:'+cb.nombre, tipo:'Combo decants', nombre:cb.nombre, detalle:det, precio:Number(cb.precio) ? dsc(cb.precio) : null}, btn);
+  addItem({id:'c:'+cb.nombre, tipo:'Combo decants', nombre:cb.nombre, detalle:det, precio:Number(cb.precio) || null}, btn);
 }
 function cambiarCant(id, d){
   const it = CART.find(x => x.id === id); if(!it) return;
@@ -278,7 +278,7 @@ function finalizarPedido(){
   const lineas = CART.map(x => `• ${x.cant} x ${x.tipo === 'Perfume' ? '' : x.tipo + ' · '}${x.nombre} (${x.detalle})` +
     (x.precio ? ` — ${$(x.precio * x.cant)}` : ' — precio a consultar'));
   let msg = 'Hola Al Eutur! 🖤 Quiero hacer este pedido:\n\n' + lineas.join('\n') + '\n\n*Total: ' + $(totalCarrito()) + '*';
-  if(DESCUENTO) msg += '\n(' + DESC_TXT.split(' · ')[0] + ': ' + Math.round(DESCUENTO * 100) + '% OFF aplicado)';
+  if(DESCUENTO) msg += '\n(' + DESC_TXT.split(' · ')[0] + ': ' + Math.round(DESCUENTO * 100) + '% OFF aplicado en perfumes)';
   if(CART.some(x => !x.precio)) msg += '\n(sin incluir los productos con precio a consultar)';
   msg += '\n\n¿Me confirman stock y forma de entrega?';
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
@@ -343,5 +343,4 @@ if(DESCUENTO){
   b.className = 'promo-bar'; b.textContent = DESC_TXT;
   document.body.prepend(b);
   const hd = document.querySelector('.hero-decants');
-  if(hd) hd.innerHTML = hd.innerHTML.replace('$290', '$' + dsc(290));
 }
