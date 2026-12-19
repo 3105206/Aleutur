@@ -337,3 +337,5 @@ button.modal-cta.ok{filter:brightness(1.1)}
 .promo-bar{background:#0b0b0d;border-bottom:1px solid rgba(198,160,91,.4);color:var(--gold-l);text-align:center;padding:9px 12px;
   font-family:'Jost',sans-serif;font-size:12px;letter-spacing:3px;font-weight:500}
 @media(max-width:760px){.promo-bar{font-size:10px;letter-spacing:2px}}
+
+.dec-price.agotado{font-family:'Jost',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}

@@ -161,8 +161,8 @@ function renderDecants(){
         <div class="dec-brand">${esc(marca)}</div>
         <div class="dec-name">${esc(nombre)}</div>
         <div class="dec-dupe">${esc(x.dupe)}</div>
-        <div class="dec-price">$ ${esc(x.precio)}</div>
-        <button class="dec-cta" onclick="addDecant('${esc(x.k)}', this)">Agregar al carrito</button>
+        <div class="dec-price${x.agotado ? ' agotado' : ''}">${x.agotado ? 'Agotado' : '$ ' + esc(x.precio)}</div>
+        ${x.agotado ? '' : `<button class="dec-cta" onclick="addDecant('${esc(x.k)}', this)">Agregar al carrito</button>`}
       </div>
     </div>`;
   }).join('');

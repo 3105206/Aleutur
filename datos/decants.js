@@ -42,6 +42,7 @@ window.DECANTS = [
     "name": "Invictus Aqua",
     "dupe": "Diseñador original",
     "precio": "390",
+    "agotado": true,
     "img": "img/perfumes/invictus_aqua.webp"
   }
 ];
